@@ -129,16 +129,19 @@ def render(p):
 <title>{esc(name)} (USDOT {p['usdot']}) — Carrier Compass</title>
 <meta name="description" content="Public FMCSA safety and compliance record for {esc(name)}, USDOT {p['usdot']}: inspections, out-of-service rates, and crashes. Educational project.">
 <style>
-:root{{--fg:#1a1a18;--mut:#6b6b66;--line:#e6e4dd;--bg:#faf9f5;--card:#fff;--accent:#185fa5}}
+:root{{--fg:#1a1a18;--mut:#6b6b66;--line:#e6e4dd;--bg:#faf9f5;--card:#fff;--accent:#185fa5;--banner-bg:#fbeee0;--banner-fg:#7a4a12;--ok-bg:#e1f5ee;--ok-fg:#0f6e56;--warn-bg:#faeeda;--warn-fg:#854f0b;--neu-bg:#f1efe8;--neu-fg:#5f5e5a;--fatal:#a32d2d}}
+:root[data-theme="dark"]{{--fg:#e8e6e0;--mut:#a09d95;--line:#34332f;--bg:#191816;--card:#232220;--accent:#7fb2e8;--banner-bg:#33291a;--banner-fg:#e0b878;--ok-bg:#123a2e;--ok-fg:#7fd8b5;--warn-bg:#3a2e18;--warn-fg:#e6b774;--neu-bg:#2c2b28;--neu-fg:#c3c1b9;--fatal:#e88a8a}}
+@media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{--fg:#e8e6e0;--mut:#a09d95;--line:#34332f;--bg:#191816;--card:#232220;--accent:#7fb2e8;--banner-bg:#33291a;--banner-fg:#e0b878;--ok-bg:#123a2e;--ok-fg:#7fd8b5;--warn-bg:#3a2e18;--warn-fg:#e6b774;--neu-bg:#2c2b28;--neu-fg:#c3c1b9;--fatal:#e88a8a}}}}
 *{{box-sizing:border-box}} body{{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}}
 .wrap{{max-width:860px;margin:0 auto;padding:24px}}
-.banner{{background:#fbeee0;color:#7a4a12;border-radius:8px;padding:8px 14px;font-size:13px;margin-bottom:20px}}
+.theme-toggle{{position:fixed;top:14px;right:14px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;z-index:10}}
+.banner{{background:var(--banner-bg);color:var(--banner-fg);border-radius:8px;padding:8px 14px;font-size:13px;margin-bottom:20px}}
 h1{{font-size:26px;margin:0 0 4px}} h2{{font-size:18px;margin:32px 0 12px;font-weight:600}}
 .sub{{color:var(--mut);font-size:14px}}
 .pills{{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}}
 .pill{{font-size:13px;padding:4px 12px;border-radius:999px}}
-.pill.ok{{background:#e1f5ee;color:#0f6e56}} .pill.warn{{background:#faeeda;color:#854f0b}}
-.pill.neutral{{background:#f1efe8;color:#5f5e5a}}
+.pill.ok{{background:var(--ok-bg);color:var(--ok-fg)}} .pill.warn{{background:var(--warn-bg);color:var(--warn-fg)}}
+.pill.neutral{{background:var(--neu-bg);color:var(--neu-fg)}}
 .read{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:16px}}
 .read .tag{{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:8px}}
 .read .caveat{{color:var(--mut);font-size:13px;margin-top:10px}}
@@ -154,7 +157,14 @@ th,td{{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}} th
 footer{{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}}
 .note{{font-size:12px;color:var(--mut);margin-top:6px}}
 </style></head>
-<body><div class="wrap">
+<body>
+<button class="theme-toggle" id="ttbtn" onclick="ttoggle()" aria-label="Toggle dark mode">🌙</button>
+<script>
+function applyT(t){{document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('ttbtn');if(b)b.textContent=t==='dark'?'☀️':'🌙';}}
+function ttoggle(){{var c=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=c==='dark'?'light':'dark';localStorage.setItem('cc-theme',n);applyT(n);}}
+(function(){{var s=localStorage.getItem('cc-theme');applyT(s?s:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));}})();
+</script>
+<div class="wrap">
 
 <div class="banner">Educational project — not affiliated with FMCSA or any carrier. Data from public
 FMCSA records. For official records see <a href="https://safer.fmcsa.dot.gov/">SAFER</a>.</div>
