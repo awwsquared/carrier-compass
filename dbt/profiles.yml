@@ -1,0 +1,12 @@
+carrier_compass:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('CC_DB_HOST', '127.0.0.1') }}"
+      port: "{{ env_var('CC_DB_PORT', '5433') | int }}"
+      user: "{{ env_var('CC_DB_USER', 'cc') }}"
+      password: "{{ env_var('CC_DB_PASSWORD', 'carrier_compass_dev') }}"
+      dbname: "{{ env_var('CC_DB_NAME', 'carrier_compass') }}"
+      schema: analytics
+      threads: 4

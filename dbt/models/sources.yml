@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: silver
+    description: "Silver tables loaded by the Python ingestion pipeline (bronze -> silver)."
+    schema: public
+    tables:
+      - name: inspection
+      - name: violation
+      - name: crash
+      - name: carrier

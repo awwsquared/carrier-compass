@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_inspection
+    description: "Clean staging view over silver inspections."
+    columns:
+      - name: inspection_id
+        tests: [not_null]
+
+  - name: stg_carrier
+    description: "Current-version (SCD-2 live) carrier attributes."
+    columns:
+      - name: usdot
+        description: "One live row per carrier."
+        tests: [not_null, unique]
+
+  - name: stg_violation
+    description: "Staging view over silver violations."
+    columns:
+      - name: insp_violation_id
+        tests: [not_null, unique]
+
+  - name: stg_crash
+    description: "Staging view over silver crashes. A crash does not imply carrier fault."
+    columns:
+      - name: report_number
+        tests: [not_null]
+
+  - name: mart_carrier_monthly_metric
+    description: "Per-carrier, per-month inspection metrics with the data-sufficiency honesty guard."
+    columns:
+      - name: metric_id
+        description: "Surrogate grain key (usdot-month) — one row per carrier per month."
+        tests: [not_null, unique]
+      - name: usdot
+        tests: [not_null]
+      - name: inspection_count
+        tests: [not_null]
+      - name: data_sufficient
+        tests: [not_null]
+
+  - name: mart_carrier_profile
+    description: "One row per current carrier — the profile page's read model."
+    columns:
+      - name: usdot
+        description: "One row per current carrier."
+        tests: [not_null, unique]
+      - name: data_sufficient
+        tests: [not_null]

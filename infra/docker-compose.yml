@@ -1,0 +1,23 @@
+# Local dev stack for Carrier Compass.
+# Isolated PostGIS on host port 5433 so it never clashes with a local PostgreSQL install (5432).
+# Throwaway dev credentials only — never used for anything real.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: carrier_compass_db
+    environment:
+      POSTGRES_USER: cc
+      POSTGRES_PASSWORD: carrier_compass_dev
+      POSTGRES_DB: carrier_compass
+    ports:
+      - "5433:5432"
+    volumes:
+      - cc_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cc -d carrier_compass"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  cc_pgdata:

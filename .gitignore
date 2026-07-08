@@ -1,0 +1,37 @@
+# ---- secrets / environment ----
+.env
+*.env
+!.env.example
+
+# ---- local editor / assistant config ----
+.claude/
+.vscode/
+.idea/
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+
+# ---- dbt build artifacts ----
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+
+# ---- fetched data + generated site (regenerable; may be large) ----
+data/
+web/output/
+
+# ---- databases / dumps ----
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+
+# ---- os cruft ----
+.DS_Store
+Thumbs.db
